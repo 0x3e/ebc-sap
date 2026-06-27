@@ -1,4 +1,3 @@
-import * as h from "../helpers.mjs"
 export class BitsDisplay {
   #D = undefined
 
@@ -16,7 +15,7 @@ export class BitsDisplay {
     this.update(w.type)
   }
 
-  update(it) {
+  update(_it) {
     this.asJSON = this.#watch.toJSON()
     for (const con of this.#containers) {
       con.querySelector(".reg").textContent = this.D

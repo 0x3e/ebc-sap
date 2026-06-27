@@ -1,21 +1,24 @@
 import {ALU} from "./alu.mjs"
 import {Bus} from "./bus.mjs"
 import {Clock} from "./clock.mjs"
+import {ControlSignals} from "./control_signals.mjs"
+import {Counter} from "./counter.mjs"
 import {EightBitComputerSimpleAsPossibleHTMLDisplay} from "./display/ebc_sap.mjs"
 import * as h from "./helpers.mjs"
-import {ProgramCounter} from "./program_counter.mjs"
 import {FourBitAddressable} from "./rams.mjs"
 import {MultiBitRegister} from "./registers.mjs"
+
 export class EightBitComputerSimpleAsPossible {
   #clock = new Clock()
-  #pc = new ProgramCounter()
+  #pc = new Counter(4)
   #bus = new Bus()
   #mar = new MultiBitRegister(4)
   #ram = new FourBitAddressable()
+  #ir = new MultiBitRegister(4)
+  #control_signals = new ControlSignals()
   #a_register = new MultiBitRegister(8)
   #alu = new ALU()
   #b_register = new MultiBitRegister(8)
-  #ir = undefined
   #output = undefined
   #display = undefined
 
@@ -30,6 +33,8 @@ export class EightBitComputerSimpleAsPossible {
     this.#pc.CLK = false
     this.#mar.setLOAD(false)
     this.#mar.setOUT(false)
+    this.#ir.setLOAD(false)
+    this.#ir.setOUT(false)
     this.#a_register.setLOAD(false)
     this.#a_register.setOUT(false)
     this.#alu.setSU(false)
@@ -41,8 +46,9 @@ export class EightBitComputerSimpleAsPossible {
     this.#clock.setManualPulse(false)
 
     this.#pc.sendBUS(BUS => this.#bus.io(BUS))
-
     this.#mar.sendQ(Q => this.#ram.setADDR(Q))
+
+    this.#ir.sendBUS(BUS => this.#bus.io(BUS))
 
     this.#a_register.sendBUS(BUS => this.#bus.io(BUS))
     this.#a_register.sendQ(Q => this.#alu.setA(Q))
@@ -54,6 +60,7 @@ export class EightBitComputerSimpleAsPossible {
 
     this.#bus.sendBUS(BUS => this.#pc.setJUMP(BUS))
     this.#bus.sendBUS(BUS => this.#mar.setD(BUS))
+    this.#bus.sendBUS(BUS => this.#ir.setD(BUS))
     this.#bus.sendBUS(BUS => this.#a_register.setD(BUS))
     this.#bus.sendBUS(BUS => this.#b_register.setD(BUS))
   }
@@ -100,6 +107,10 @@ export class EightBitComputerSimpleAsPossible {
 
   get mar() {
     return this.#mar
+  }
+
+  get ir() {
+    return this.#ir
   }
 
   get b_register() {

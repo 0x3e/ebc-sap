@@ -1,4 +1,4 @@
-import {describe, eq, it, ok} from "../lib/test.mjs"
+import {describe, eq, it} from "../lib/test.mjs"
 import {ANDEdgeDetector} from "../src/and_edge_detector.mjs"
 import * as h from "../src/helpers.mjs"
 

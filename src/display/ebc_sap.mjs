@@ -1,5 +1,4 @@
 import {BitsDisplay} from "./bits.mjs"
-import {FourBitAddressableDisplay} from "./rams.mjs"
 export class EightBitComputerSimpleAsPossibleHTMLDisplay {
   #cont = undefined
   #pc = undefined
@@ -47,7 +46,7 @@ export class EightBitComputerSimpleAsPossibleHTMLDisplay {
   set clock(c) {
     this.#clock.watch = c
   }
-  set ram(ram) {
+  set ram(_ram) {
     //    this.#ram.fourBitAddressable = ram
   }
   set a_register(r) {
@@ -59,10 +58,10 @@ export class EightBitComputerSimpleAsPossibleHTMLDisplay {
   set b_register(r) {
     this.#b_register.watch = r
   }
-  set ir(ir) {
+  set ir(_ir) {
     //    this.#ir.ir = ir
   }
-  set output(output) {
+  set output(_output) {
     //    this.#output.output = output
   }
   html() {

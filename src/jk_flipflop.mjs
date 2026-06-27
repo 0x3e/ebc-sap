@@ -1,4 +1,3 @@
-import {ANDEdgeDetector} from "./and_edge_detector.mjs"
 import * as Gates from "./gates.mjs"
 import * as h from "./helpers.mjs"
 import {PubSub} from "./pub_sub.mjs"

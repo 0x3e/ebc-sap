@@ -91,7 +91,7 @@ export class Gate {
 
 export class Wire extends Gate {
   static type = "Gate.Wire"
-  static doToJSON(type, a, b, q) {
+  static doToJSON(type, a, _b, q) {
     return {type: type, A: a, Q: q}
   }
 }

@@ -31,7 +31,7 @@ export class FourBitAddressableDisplay {
     this.update("fourBitAddressable")
   }
 
-  update(it) {
+  update(_it) {
     this.asJSON = this.#fourBitAddressable.toJSON()
     for (const con of this.#containers) {
       con.querySelector(".wr").textContent = this.WR

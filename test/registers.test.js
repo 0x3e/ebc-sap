@@ -1,4 +1,4 @@
-import {dEq, describe, eq, it, ok} from "../lib/test.mjs"
+import {dEq, describe, eq, it} from "../lib/test.mjs"
 import * as h from "../src/helpers.mjs"
 import {MultiBitRegister, Register} from "../src/registers.mjs"
 

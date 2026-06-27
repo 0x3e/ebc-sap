@@ -1,5 +1,4 @@
-import {describe, eq, it, ok} from "../lib/test.mjs"
-import * as h from "../src/helpers.mjs"
+import {describe, eq, it} from "../lib/test.mjs"
 import {SRLatch} from "../src/sr_latch.mjs"
 
 describe("SRLatch", () => {

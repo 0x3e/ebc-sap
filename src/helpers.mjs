@@ -37,7 +37,7 @@ export function bitsToInt(bits) {
   if (!isBits(bits)) return undefined
   const len = bits.length - 1
   let out = 0
-  bits.forEach((bit, i) => {
+  bits.forEach((_bit, i) => {
     out += !!bits[len - i] << +i
   })
   return out

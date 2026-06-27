@@ -1,4 +1,4 @@
-import {describe, eq, it, ok} from "../lib/test.mjs"
+import {describe, eq, it} from "../lib/test.mjs"
 import {PubSub} from "../src/pub_sub.mjs"
 
 describe("PubSub", () => {

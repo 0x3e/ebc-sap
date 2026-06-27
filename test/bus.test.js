@@ -1,4 +1,4 @@
-import {dEq, describe, eq, it, ok} from "../lib/test.mjs"
+import {dEq, describe, it} from "../lib/test.mjs"
 import {Bus} from "../src/bus.mjs"
 import * as h from "../src/helpers.mjs"
 

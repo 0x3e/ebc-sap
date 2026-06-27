@@ -25,7 +25,7 @@ export class DLatchDisplay {
     this.update("dlatch")
   }
 
-  update(it) {
+  update(_it) {
     this.asJSON = this.#dlatch.toJSON()
     for (const con of this.#containers) {
       con.querySelector(".d").textContent = this.#d

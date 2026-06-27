@@ -3,7 +3,7 @@ import * as h from "./helpers.mjs"
 import {JKFlipFlop} from "./jk_flipflop.mjs"
 import {PubSub} from "./pub_sub.mjs"
 
-export class ProgramCounter {
+export class Counter {
   #OUT = undefined
   #JUMP = undefined
   #ENABLE = undefined
@@ -12,15 +12,16 @@ export class ProgramCounter {
   #BUS = undefined
   #jk_flipflop = undefined
   #tristate = undefined
-  #counter_size = 4
+  #counter_size = undefined
 
   #sendsQ = []
   #sendsBUS = []
   #pubSub = new PubSub()
 
-  static type = "ProgramCounter"
+  static type = "Counter"
 
-  constructor() {
+  constructor(bits) {
+    this.#counter_size = bits
     this.#jk_flipflop = h.ArrayOf(this.#counter_size, () => new JKFlipFlop())
     this.#tristate = h.ArrayOf(
       this.#counter_size,
@@ -87,7 +88,7 @@ export class ProgramCounter {
       this.#JUMP = 1
     }
 
-    if (this.#JUMP === 4) {
+    if (this.#JUMP === this.#counter_size) {
       for (let i = 0; i < this.#counter_size; i++) {
         this.#jk_flipflop[i].J = true
         this.#jk_flipflop[i].K = true
@@ -114,7 +115,7 @@ export class ProgramCounter {
   setCLK(clk) {
     if (this.#CLK === clk) return
     this.#CLK = clk
-    if (Number.isInteger(this.#JUMP) && this.#JUMP < 4)
+    if (Number.isInteger(this.#JUMP) && this.#JUMP < this.#counter_size)
       this.JUMP = this.#JUMP + 1
     if (!this.#ENABLE && !this.#JUMP) return
 
